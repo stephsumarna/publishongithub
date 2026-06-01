@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publish Your Site — Santa Cruz COE</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0f1f38;
+    --teal:   #0e7f8c;
+    --cyan:   #27b5c5;
+    --olive:  #5a7a1a;
+    --lime:   #9fc c23;
+    --lime:   #9fcc23;
+    --dark:   #141e1e;
+    --white:  #ffffff;
+    --bg:     #f4f6f5;
+    --text:   #0f1f38;
+    --muted:  #4a5a6a;
+    --border: rgba(15,31,56,0.12);
+    --done-bg: #e8f5f0;
+    --done-border: #0e7f8c;
+    --active-bg: #eef6fb;
+    --active-border: #27b5c5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 3rem;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 1.25rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--cyan);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg { width: 20px; height: 20px; }
+
+  .header-text h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .container { padding: 1.25rem; max-width: 480px; margin: 0 auto; }
+
+  .progress-wrap { margin-bottom: 1.5rem; }
+
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 7px;
+  }
+
+  .prog-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .prog-count {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .prog-track {
+    height: 5px;
+    background: rgba(15,31,56,0.10);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 5px;
+    background: var(--cyan);
+    border-radius: 3px;
+    transition: width 0.45s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+
+  .phase-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .step {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .step:active { transform: scale(0.98); }
+
+  .step.done {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .step.active {
+    background: var(--active-bg);
+    border-color: var(--active-border);
+    border-width: 2px;
+  }
+
+  .step-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .step.done .step-icon {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+    font-size: 14px;
+  }
+
+  .step.active .step-icon {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--white);
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .step.done .step-title {
+    color: var(--muted);
+  }
+
+  .step-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .tip-box {
+    display: none;
+    margin-top: 10px;
+    background: rgba(39,181,197,0.10);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 6px 6px 0;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: #0a4a55;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  .step.active .tip-box { display: block; }
+
+  .tap-hint {
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .celebration {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+  }
+
+  .celebration.show { display: block; }
+
+  .cel-icon-wrap {
+    width: 64px;
+    height: 64px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .cel-icon-wrap svg { width: 30px; height: 30px; }
+
+  .cel-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .cel-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 300px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .url-pill {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--cyan);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-family: monospace;
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .reset-btn {
+    margin-top: 1.5rem;
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .reset-btn:active { transform: scale(0.97); }
+
+  footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.5"/>
+      <path d="M7 10l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Publish Your Site</h1>
+    <p>Santa Cruz COE · EdTech</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="prog-meta">
+      <span class="prog-label" id="prog-label">Getting started</span>
+      <span class="prog-count" id="prog-count">0 of 7</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+
+  <div id="steps-container"></div>
+
+  <div class="celebration" id="celebration">
+    <div class="cel-icon-wrap">
+      <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 15 Q8 5 15 5 Q22 5 25 15 Q22 25 15 25 Q8 25 5 15Z" stroke="#27b5c5" stroke-width="1.5" fill="none"/>
+        <path d="M10 15l3 3 7-7" stroke="#9fcc23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="cel-title">You're live!</div>
+    <div class="cel-sub">Your site is published and anyone with the link can visit it. Your URL looks like:<br>
+      <div class="url-pill">yourusername.github.io/your-repo</div>
+    </div>
+    <br>
+    <button class="reset-btn" onclick="reset()">Start over</button>
+  </div>
+
+  <footer>Santa Cruz COE · EdTech</footer>
+</div>
+
+<script>
+const phases = [
+  {
+    label: "Part 1 — Create your account",
+    steps: [
+      {
+        title: "Sign up at github.com",
+        sub: "Click Sign up in the top right corner",
+        tip: "Already have an account? Just tap this step to check it off and keep going.",
+        icon: "👤"
+      }
+    ]
+  },
+  {
+    label: "Part 2 — Create a repository",
+    steps: [
+      {
+        title: "Click + → New repository",
+        sub: "The + button is in the top right when you're signed in",
+        tip: "Think of a repository as a folder that holds your website.",
+        icon: "📁"
+      },
+      {
+        title: "Name it and set to Public",
+        sub: "Use dashes instead of spaces — e.g. my-project",
+        tip: "It must be set to Public. Private repositories can't use GitHub Pages for free.",
+        icon: "🔓"
+      },
+      {
+        title: "Click Create repository",
+        sub: "Scroll to the bottom and click the green button",
+        tip: "You'll land on your new (empty) repository page. That's exactly where you want to be.",
+        icon: "✅"
+      }
+    ]
+  },
+  {
+    label: "Part 3 — Upload your file",
+    steps: [
+      {
+        title: "Upload your index.html file",
+        sub: "Click 'uploading an existing file' on the empty repo screen",
+        tip: "Drag and drop your file in, then scroll down and click Commit changes. The file must be named exactly index.html — all lowercase, no spaces.",
+        icon: "⬆️"
+      }
+    ]
+  },
+  {
+    label: "Part 4 — Turn on GitHub Pages",
+    steps: [
+      {
+        title: "Go to Settings → Pages",
+        sub: "Settings tab is at the top of your repo (the gear icon)",
+        tip: "This is the Settings tab inside your repository — not your account settings. Make sure you're inside your repo first.",
+        icon: "⚙️"
+      },
+      {
+        title: "Set branch to main, click Save",
+        sub: "Under Branch, change None → main, leave folder as / (root)",
+        tip: "After saving, wait about 2 minutes then refresh this page. Your live URL will appear at the top of the Pages settings in a green box.",
+        icon: "▶️"
+      }
+    ]
+  }
+];
+
+let current = 0;
+let allSteps = [];
+phases.forEach(p => p.steps.forEach(s => allSteps.push(s)));
+const total = allSteps.length;
+
+const labels = [
+  "Getting started",
+  "Account created",
+  "Repository started",
+  "Repository ready",
+  "File uploaded",
+  "Almost there",
+  "Final step",
+];
+
+function render() {
+  const container = document.getElementById('steps-container');
+  container.innerHTML = '';
+  let idx = 0;
+
+  phases.forEach(phase => {
+    const pl = document.createElement('div');
+    pl.className = 'phase-label';
+    pl.textContent = phase.label;
+    container.appendChild(pl);
+
+    phase.steps.forEach(step => {
+      const i = idx;
+      const div = document.createElement('div');
+      div.className = 'step' + (i < current ? ' done' : i === current ? ' active' : '');
+
+      const iconHtml = i < current
+        ? `<div class="step-icon">✓</div>`
+        : `<div class="step-icon">${step.icon}</div>`;
+
+      div.innerHTML = `
+        ${iconHtml}
+        <div class="step-body">
+          <div class="step-title">${step.title}</div>
+          <div class="step-sub">${step.sub}</div>
+          ${i === current ? `<div class="tip-box">${step.tip}</div><div class="tap-hint">↑ Tap when done to continue</div>` : ''}
+        </div>
+      `;
+
+      if (i === current) {
+        div.addEventListener('click', advance);
+      }
+
+      container.appendChild(div);
+      idx++;
+    });
+  });
+
+  updateProgress();
+}
+
+function advance() {
+  if (current < total) {
+    current++;
+    if (current === total) {
+      document.getElementById('steps-container').style.display = 'none';
+      document.getElementById('celebration').classList.add('show');
+      document.getElementById('prog-fill').style.width = '100%';
+      document.getElementById('prog-label').textContent = 'All done!';
+      document.getElementById('prog-count').textContent = '7 of 7';
+    } else {
+      render();
+    }
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((current / total) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = labels[current] || 'Done!';
+  document.getElementById('prog-count').textContent = current + ' of ' + total;
+}
+
+function reset() {
+  current = 0;
+  document.getElementById('steps-container').style.display = '';
+  document.getElementById('celebration').classList.remove('show');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
